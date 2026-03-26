@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Survival Toolkit</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #111;
+      color: white;
+    }
+
+    h1 {
+      color: cyan;
+    }
+
+    .box {
+      border: 1px solid cyan;
+      margin: 20px;
+      padding: 20px;
+    }
+
+    button {
+      padding: 10px;
+      margin: 5px;
+      cursor: pointer;
+      background: cyan;
+      border: none;
+    }
+
+    input {
+      padding: 8px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>📚 Student Survival Toolkit</h1>
+<p>Stay focused. Stay ahead.</p>
+
+<!-- TIMER -->
+<div class="box">
+  <h2>⏱️ Study Timer</h2>
+  <p id="timer">25:00</p>
+  <button onclick="startTimer()">Start</button>
+</div>
+
+<!-- TODO -->
+<div class="box">
+  <h2>✅ To-Do List</h2>
+  <input id="task" placeholder="Enter task">
+  <button onclick="addTask()">Add</button>
+  <ul id="list"></ul>
+</div>
+
+<!-- MOTIVATION -->
+<div class="box">
+  <h2>💬 Motivation</h2>
+  <button onclick="motivate()">Get Motivation</button>
+  <p id="quote"></p>
+</div>
+
+<script>
+// TIMER
+let time = 1500;
+function startTimer() {
+  let interval = setInterval(()=>{
+    let minutes = Math.floor(time/60);
+    let seconds = time%60;
+    document.getElementById("timer").innerText =
+      minutes + ":" + (seconds<10?"0":"") + seconds;
+    time--;
+    if(time<0) clearInterval(interval);
+  },1000);
+}
+
+// TODO
+function addTask(){
+  let task = document.getElementById("task").value;
+  let li = document.createElement("li");
+  li.innerText = task;
+  document.getElementById("list").appendChild(li);
+}
+
+// MOTIVATION
+function motivate(){
+  let quotes = [
+    "🔥 Stay focused!",
+    "💪 You can do this!",
+    "📚 Success is near!",
+    "🚀 Keep pushing!"
+  ];
+  let random = Math.floor(Math.random()*quotes.length);
+  document.getElementById("quote").innerText = quotes[random];
+}
+</script>
+
+</body>
+</html>
